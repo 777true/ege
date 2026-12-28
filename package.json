@@ -1,0 +1,9 @@
+{
+  "name": "quest-ege",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check app.js && node --check worker/src/index.js"
+  }
+}

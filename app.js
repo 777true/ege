@@ -11,7 +11,8 @@ const freshData = () => ({history:[],mistakes:[],saved:[],days:{},lastStudy:null
 let data;
 try { data = {...freshData(), ...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}; } catch { data=freshData(); }
 let tasks=[], currentIndex=0, currentTask=null, fipiCookie=localStorage.getItem("quest_ege_fipi_cookie")||"";
-const todayKey = () => new Date().toISOString().slice(0,10);
+const dateKey = date => [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");
+const todayKey = () => dateKey(new Date());
 const persist = () => localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
 const escapeHTML = value => String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 function safeTaskHTML(raw){
@@ -131,7 +132,7 @@ function getAnswer(){
   return selected?selected.value:($("answerInput")?.value||"").trim();
 }
 function updateStreak(){
-  const today=todayKey(),yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);
+  const today=todayKey(),yesterdayDate=new Date();yesterdayDate.setDate(yesterdayDate.getDate()-1);const yesterday=dateKey(yesterdayDate);
   if(data.lastStudy===today)return;
   data.streak=data.lastStudy===yesterday?(data.streak||0)+1:1;
   data.lastStudy=today;

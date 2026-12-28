@@ -21,7 +21,7 @@ function getSessionCookie(headers) {
     if (single) values=[single];
   }
   for (const value of values) {
-    const match=value.match(/(?:^|,\\s*)(PHPSESSID=[^;,\\s]+)/i);
+    const match=value.match(/(?:^|,\s*)(PHPSESSID=[^;,\s]+)/i);
     if (match) return match[1];
   }
   return "";

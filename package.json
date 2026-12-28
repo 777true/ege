@@ -4,6 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node --check app.js && node --check worker/src/index.js"
+    "start": "node server.js",
+    "check": "node --check app.js && node --check server.js && node --check worker/src/index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
   }
 }

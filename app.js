@@ -116,7 +116,7 @@ function renderTask(){
   $("taskCard").classList.remove("hidden");$("taskTitle").textContent=SUBJECTS[$("subject").value].label;
   $("taskTag").textContent="ФИПИ · ОТКРЫТЫЙ БАНК";$("taskIndex").textContent=(currentIndex+1)+" / "+tasks.length;
   $("taskText").innerHTML=safeTaskHTML(currentTask.html)||escapeHTML(currentTask.text);
-  $("taskImages").innerHTML=currentTask.images.map(src=>'<img src="'+escapeHTML(src)+'" alt="Иллюстрация к заданию" loading="lazy">').join("");
+  $("taskImages").innerHTML="";
   if(currentTask.choices.length){
     $("answerArea").innerHTML=currentTask.choices.map((choice,i)=>'<label class="choice"><input type="radio" name="fipiAnswer" value="'+escapeHTML(choice.value)+'"><span>'+escapeHTML(choice.label||("Вариант "+(i+1)))+'</span></label>').join("");
   }else{

@@ -1,5 +1,5 @@
 "use strict";
-const API_BASE = (window.QUEST_API || "https://YOUR-WORKER.workers.dev").replace(/\/$/, "");
+const API_BASE = (window.QUEST_API || location.origin).replace(/\/$/, "");
 const SUBJECTS = {
   math:{label:"Математика профиль",id:"AC437B34557F88EA4115D2F374B0A07B",max:19},
   russian:{label:"Русский язык",id:"AF0ED3F2557F8FFC4C06F80B6803FD26",max:27},

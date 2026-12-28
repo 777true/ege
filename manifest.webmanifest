@@ -7,5 +7,12 @@
   "background_color": "#101411",
   "theme_color": "#101411",
   "description": "Подготовка к ЕГЭ на реальных заданиях открытого банка ФИПИ.",
-  "icons": []
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }

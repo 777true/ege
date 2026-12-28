@@ -1,0 +1,11 @@
+{
+  "name": "QUEST//EGE",
+  "short_name": "QUEST EGE",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101411",
+  "theme_color": "#101411",
+  "description": "Подготовка к ЕГЭ на реальных заданиях открытого банка ФИПИ.",
+  "icons": []
+}

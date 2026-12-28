@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101411">
+  <meta name="description" content="QUEST//EGE — тренажёр ЕГЭ на реальных заданиях открытого банка ФИПИ.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <title>QUEST//EGE</title>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="QUEST EGE"><span class="brand-mark">Q</span><span>QUEST<span class="brand-slash">//</span>EGE</span></a>
+      <div class="top-meta"><span class="live-dot"></span><span>FIPI TRAINING SYSTEM</span></div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy"><p class="eyebrow">ПОДГОТОВКА К ЕГЭ · 2027</p><h1>Твой балл.<br><em>Твоя работа.</em></h1><p class="hero-sub">Реальные задания ФИПИ. Честная проверка. Прогресс, который видно.</p></div>
+        <div class="hero-orbit" aria-hidden="true"><div class="orbit-ring"></div><div class="orbit-core">Q<span>//</span></div><i class="orbit-dot dot-one"></i><i class="orbit-dot dot-two"></i><i class="orbit-dot dot-three"></i></div>
+      </section>
+      <section class="stats-grid" aria-label="Статистика">
+        <article class="stat-card"><span class="stat-label">РЕШЕНО</span><strong id="solvedCount">0</strong><small>всего попыток</small></article>
+        <article class="stat-card"><span class="stat-label">ТОЧНОСТЬ</span><strong id="accuracy">—</strong><small>по проверенным ФИПИ</small></article>
+        <article class="stat-card"><span class="stat-label">СЕГОДНЯ</span><strong id="todayCount">0 / 5</strong><div class="progress-track"><i id="dailyProgress"></i></div></article>
+        <article class="stat-card"><span class="stat-label">СЕРИЯ</span><strong id="streak">0 <small>дней</small></strong><small>не прерывай ритм</small></article>
+      </section>
+      <section class="workbench">
+        <aside class="control-panel">
+          <div class="panel-label"><span class="label-index">01</span> НАСТРОЙ ТРЕНИРОВКУ</div>
+          <label for="subject">Предмет</label>
+          <select id="subject"><option value="math">Математика профиль</option><option value="russian">Русский язык</option><option value="informatics">Информатика</option></select>
+          <label for="taskNumber">Номер задания</label>
+          <select id="taskNumber"><option value="">Любой номер</option></select>
+          <label for="order">Порядок</label>
+          <select id="order"><option value="random">Случайный</option><option value="sequential">По порядку</option></select>
+          <label for="mode">Подборка</label>
+          <select id="mode"><option value="all">Все задания</option><option value="mistakes">Мои ошибки</option><option value="saved">Избранное</option></select>
+          <button id="loadBtn" class="button button-primary"><span>Начать тренировку</span><b>↗</b></button>
+          <div class="source-note"><span class="source-mark">↗</span><span>Задания загружаются из открытого банка ФИПИ. Ответы проверяются сервером ФИПИ там, где доступна автоматическая проверка.</span></div>
+        </aside>
+        <section class="task-panel">
+          <div class="task-panel-head"><div><div class="panel-label"><span class="label-index">02</span> РАБОЧАЯ ОБЛАСТЬ</div><h2 id="taskTitle">Время размяться.</h2></div><button id="bookmarkBtn" class="bookmark" aria-label="Добавить в избранное" title="В избранное">☆</button></div>
+          <div id="status" class="status-card"><span class="status-symbol">⌁</span><div><strong>Банк заданий ждёт.</strong><p>Выбери предмет и нажми «Начать тренировку». Мы загрузим настоящие задания, а не демонстрационные карточки.</p></div></div>
+          <div id="taskCard" class="task-card hidden">
+            <div class="task-meta"><span id="taskTag" class="task-origin">ФИПИ · ОТКРЫТЫЙ БАНК</span><span id="taskIndex" class="task-counter"></span></div>
+            <div id="taskText" class="task-text"></div>
+            <div id="taskImages" class="task-images"></div>
+            <div id="answerArea" class="answer-area"></div>
+            <div class="task-actions"><button id="checkBtn" class="button button-primary"><span>Проверить ответ</span><b>✓</b></button><button id="hintBtn" class="button button-secondary">Разобрать подход</button><button id="nextBtn" class="button button-ghost">Дальше →</button></div>
+            <div id="feedback" class="feedback hidden" role="status"></div>
+            <div id="explanation" class="explanation hidden"></div>
+          </div>
+        </section>
+      </section>
+      <section class="lower-grid">
+        <article class="lower-panel"><div class="lower-head"><div><div class="panel-label"><span class="label-index">03</span> ДИНАМИКА</div><h3>Последние попытки</h3></div><button id="clearBtn" class="small-action">Очистить</button></div><div id="history" class="history-empty">Здесь появится твоя история решений.</div></article>
+        <article class="lower-panel review-panel"><div class="panel-label"><span class="label-index">04</span> РАБОТА НАД ОШИБКАМИ</div><h3>Не просто решай. Закрепляй.</h3><p>Неверные ответы автоматически попадают в отдельную подборку. Возвращайся к ним, пока решение не станет уверенным.</p><div class="review-stats"><div><strong id="mistakeCount">0</strong><span>ошибок к повторению</span></div><div><strong id="savedCount">0</strong><span>в избранном</span></div></div><button id="mistakesShortcut" class="button button-secondary">Повторить ошибки →</button></article>
+      </section>
+    </main>
+    <footer><span class="footer-brand">QUEST//EGE</span><span>Учись системно. Проверяй себя честно.</span><span>CONTENT BY FIPI</span></footer>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>

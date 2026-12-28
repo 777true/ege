@@ -106,6 +106,11 @@ async function loadTasks(){
     if(mode==="saved")loaded=loaded.filter(task=>(data.saved||[]).includes(task.guid));
     const number=$("taskNumber").value;
     if(number)loaded=loaded.filter(task=>matchesNumber(task,number));
+    const difficulty=$("difficulty").value;
+    if(difficulty!=="any"){
+      const difficultyPattern=difficulty==="basic"?/базов|легк/i:/повышен|высок|сложн/i;
+      loaded=loaded.filter(task=>difficultyPattern.test(task.metadata));
+    }
     if(!loaded.length)throw new Error("В этой выборке нет заданий с такими фильтрами. Попробуй другой номер или загрузи все задания.");
     if($("order").value==="random")loaded.sort(()=>Math.random()-.5);
     tasks=loaded;currentIndex=0;renderTask();hideStatus();

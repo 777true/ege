@@ -92,7 +92,7 @@ function fillTaskNumbers(){
 function matchesNumber(task,number){
   if(!number)return true;
   const text=(task.metadata+" "+task.text.slice(0,120)).replace(/\s+/g," ");
-  return new RegExp("(?:№|задани[ея]\s*)?\\s*"+number+"(?:\\D|$)","i").test(text);
+  return new RegExp("(?:№|задани\\s*)?\\s*"+number+"(?:\\D|$)","i").test(text);
 }
 async function loadTasks(){
   $("loadBtn").disabled=true;$("loadBtn").querySelector("span").textContent="Загружаю…";

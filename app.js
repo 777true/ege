@@ -77,7 +77,7 @@ async function api(action,payload={}){
 function parseFipiHTML(html){
   const doc=new DOMParser().parseFromString(html,"text/html");
   return [...doc.querySelectorAll("div.qblock")].map(block=>{
-    const id=block.id||"",condition=block.querySelector("td.cell_0"),info=id?doc.querySelector("#i"+id.slice(1)):null;
+    const id=block.id||"",condition=block.querySelector("td.cell_0")||block.querySelector("td[class*=cell]")||block.querySelector("td")||block,info=id?doc.querySelector("#i"+id.slice(1)):null;
     const guid=block.querySelector('input[name="guid"]')?.value||"";
     const token=block.querySelector('input[name="csrftoken"]')?.value||"";
     const choices=[...block.querySelectorAll('input[type="radio"]')].map(input=>({value:input.value,label:input.parentElement?.innerText?.trim()||input.value}));

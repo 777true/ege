@@ -39,6 +39,21 @@ async function fipiFetch(url, options={}, cookie="") {
 
 app.get("/api/health",(_req,res)=>res.json({ok:true,service:"QUEST//EGE FIPI API",checkedAt:new Date().toISOString()}));
 
+app.get("/api/fipi-status",async(req,res)=>{
+  const subjects={math:"AC437B34557F88EA4115D2F374B0A07B",russian:"AF0ED3F2557F8FFC4C06F80B6803FD26",informatics:"B9ACA5BBB2E19E434CD6BEC25284C67F"};
+  const proj=subjects[String(req.query.subject||"math")];
+  if(!proj)return res.status(400).json({ok:false,error:"Unknown subject"});
+  try{
+    const landing=await fipiFetch(FIPI_BANK+"/index.php");
+    await landing.response.arrayBuffer();
+    const result=await fipiFetch(FIPI_BANK+"/questions.php?proj="+encodeURIComponent(proj)+"&page=0&pagesize=10&init_filter_themes=1",{},landing.cookie);
+    const bytes=Buffer.from(await result.response.arrayBuffer());
+    const html=new TextDecoder("windows-1251").decode(bytes);
+    const cards=(html.match(/class=["'][^"']*qblock[^"']*["']/gi)||[]).length;
+    res.status(result.response.ok&&cards?200:502).json({ok:!!(result.response.ok&&cards),http:result.response.status,cookieReceived:!!result.cookie,taskCards:cards,contentType:result.response.headers.get("content-type")||"",message:cards?"ФИПИ отдаёт карточки заданий.":"ФИПИ ответил, но карточки не найдены."});
+  }catch(error){res.status(502).json({ok:false,error:String(error?.message||error)});}
+});
+
 app.post("/api/questions",async(req,res)=>{
   let cookie=typeof req.body.cookie==="string" && /^PHPSESSID=[A-Za-z0-9,-]+$/.test(req.body.cookie) ? req.body.cookie : "";
   try {
